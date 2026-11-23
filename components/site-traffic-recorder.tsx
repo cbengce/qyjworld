@@ -55,8 +55,14 @@ export function SiteTrafficRecorder() {
       const anchor = event.target instanceof Element ? event.target.closest("a[href]") : null;
       if (!anchor) return;
       const url = new URL((anchor as HTMLAnchorElement).href, window.location.origin);
-      if (url.hostname === "order.qyjworld.com") send("order_click");
-      else if (/^\/(en|zh)\/group-orders\/?$/.test(url.pathname) && url.origin === window.location.origin) send("group_click");
+      const analytics = window as AnalyticsWindow;
+      if (url.hostname === "order.qyjworld.com") {
+        send("order_click");
+        if (!analytics[GA_DISABLE_KEY]) analytics.gtag?.("event", "online_order_click");
+      } else if (/^\/(en|zh)\/group-orders\/?$/.test(url.pathname) && url.origin === window.location.origin) {
+        send("group_click");
+        if (!analytics[GA_DISABLE_KEY]) analytics.gtag?.("event", "group_order_click");
+      }
     };
     document.addEventListener("click", click);
     return () => { window.clearTimeout(timer); document.removeEventListener("click", click); };

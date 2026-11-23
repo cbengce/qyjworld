@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { DiscoveryLinks } from "@/components/content/discovery-links";
 import type { Metadata } from "next";
 import { BRAND, Locale } from "@/lib/constants";
@@ -70,6 +71,11 @@ export default async function MenuPage({ params }: { params: { locale: Locale } 
           </a>
         </div>
       )}
+      <div className="bg-[#f8f5ed] px-5 py-3 text-center">
+        <Link href={`/${params.locale}/group-orders#pickup-bundles`} className="focus-ring inline-flex min-h-11 items-center rounded-full px-4 font-bold text-forest underline">
+          {params.locale === "zh" ? "鲜果沙冰与月汐 · 5 或 10 杯自取组合" : "Fruit smoothies and Luna Tide · 5- or 10-cup pickup bundles"}
+        </Link>
+      </div>
       <MenuCatalogue items={items} locale={params.locale} />
       <DiscoveryLinks locale={params.locale} />
     </>
