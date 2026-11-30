@@ -5,6 +5,7 @@ export function AscendCommunityCard({ compact = false, locale = "en" }: { compac
   const inviteUrl = getAscendCommunityInviteUrl();
   const zh = locale === "zh";
   const lines = zh ? ["活动资讯", "新茶饮", "会员礼遇", "相聚时刻"] : ASCEND_COMMUNITY.supportingLines;
+  const joinLabel = zh ? "免费加入 WhatsApp 社群" : "Join the WhatsApp community for free";
 
   return (
     <section className={compact ? "bg-white px-5 py-16 md:px-8 md:py-20" : "bg-[#f8f5ed] px-5 py-20 md:px-8 md:py-28"}>
@@ -31,6 +32,16 @@ export function AscendCommunityCard({ compact = false, locale = "en" }: { compac
               ))}
             </div>
           )}
+          <div className="mt-7 border-l-2 border-gold bg-[#f8f5ed] px-4 py-4 text-forest">
+            <h3 className="text-lg font-bold">
+              {zh ? "免费加入社群，领取月汐鼠标垫" : "Join for free and claim a Luna Tide mousepad"}
+            </h3>
+            <p className="mt-2 text-base leading-7 text-forest/80">
+              {zh
+                ? "加入青云间 Ascend Members WhatsApp 社群后，到 MacPherson Mall #01-23 门店向店员出示已加入的画面，即可免费领取。每人一份，送完即止。"
+                : "Join the Ascend Members WhatsApp community for free. To claim your mousepad, visit us at MacPherson Mall, #01-23, and show our team that you’ve joined. One per person, while stocks last."}
+            </p>
+          </div>
           <p className="mt-7 text-sm font-semibold text-forest/55">{zh ? "扫描二维码或点击按钮加入。" : ASCEND_COMMUNITY.note}</p>
           {inviteUrl ? (
             <a
@@ -39,7 +50,7 @@ export function AscendCommunityCard({ compact = false, locale = "en" }: { compac
               rel="noopener noreferrer"
               target="_blank"
             >
-              {zh ? "加入社群" : ASCEND_COMMUNITY.buttonLabel}
+              {joinLabel}
             </a>
           ) : (
             <div className="mt-7 grid gap-2">
@@ -48,7 +59,7 @@ export function AscendCommunityCard({ compact = false, locale = "en" }: { compac
                 disabled
                 type="button"
               >
-                {zh ? "加入社群" : ASCEND_COMMUNITY.buttonLabel}
+                {joinLabel}
               </button>
               <p className="break-words text-xs font-semibold text-forest/50">{zh ? "请扫描二维码加入社群。" : "Scan the QR code to join the community."}</p>
             </div>
