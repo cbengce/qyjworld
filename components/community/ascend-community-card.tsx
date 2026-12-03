@@ -36,7 +36,15 @@ export function AscendCommunityCard({ compact = false, locale = "en" }: { compac
             <h3 className="text-lg font-bold">
               {zh ? "免费加入社群，领取月汐鼠标垫" : "Join for free and claim a Luna Tide mousepad"}
             </h3>
-            <p className="mt-2 text-base leading-7 text-forest/80">
+            <Image
+              alt={zh ? "月汐收藏鼠标垫实物照片" : "Photo of the Luna Tide collectible mousepad"}
+              className="mt-3 h-auto w-full max-w-xl rounded-lg"
+              height={676}
+              sizes="(min-width: 768px) 50vw, 85vw"
+              src="/assets/community/luna-tide-mousepad.jpeg"
+              width={1200}
+            />
+            <p className="mt-3 text-base leading-7 text-forest/80">
               {zh
                 ? "加入青云间 Ascend Members WhatsApp 社群后，到 MacPherson Mall #01-23 门店向店员出示已加入的画面，即可免费领取。每人一份，送完即止。"
                 : "Join the Ascend Members WhatsApp community for free. To claim your mousepad, visit us at MacPherson Mall, #01-23, and show our team that you’ve joined. One per person, while stocks last."}
