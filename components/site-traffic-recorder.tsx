@@ -59,6 +59,10 @@ export function SiteTrafficRecorder() {
       if (url.hostname === "order.qyjworld.com") {
         send("order_click");
         if (!analytics[GA_DISABLE_KEY]) analytics.gtag?.("event", "online_order_click");
+      } else if (url.hostname === "www.foodline.sg" && /^\/catering\/Qing-Yun-Jian(?:\/|$)/i.test(url.pathname)) {
+        if (!analytics[GA_DISABLE_KEY]) analytics.gtag?.("event", "foodline_order_click");
+      } else if (url.hostname === "chat.whatsapp.com") {
+        if (!analytics[GA_DISABLE_KEY]) analytics.gtag?.("event", "whatsapp_community_click");
       } else if (/^\/(en|zh)\/group-orders\/?$/.test(url.pathname) && url.origin === window.location.origin) {
         send("group_click");
         if (!analytics[GA_DISABLE_KEY]) analytics.gtag?.("event", "group_order_click");
