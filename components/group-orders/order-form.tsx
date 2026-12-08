@@ -41,8 +41,10 @@ export function GroupOrderForm({ menu, locale, storeName, contact }: { menu: Men
       const result = await response.json();
       if (!response.ok) throw new Error(result.error);
       setReceipt(result);
-      if (response.status === 201 && !navigator.webdriver) {
+      if (response.status === 201 && !navigator.webdriver && navigator.doNotTrack !== "1" &&
+        !(navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl) {
         window.gtag?.("event", "group_order_submitted");
+        window.gtag?.("event", "generate_lead");
       }
     } catch (e) { setError(e instanceof Error ? e.message : text("Please try again.", "请稍后重试。")); }
     finally { setBusy(false); }

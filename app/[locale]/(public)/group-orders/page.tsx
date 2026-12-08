@@ -8,10 +8,11 @@ import { getMenuItems } from "@/lib/menu";
 import { getPrimaryStore } from "@/lib/stores";
 import { createPageMetadata } from "@/lib/seo";
 import { APPZGATE_PUBLIC_ENTRY_POINTS } from "@/lib/integrations/pos/types";
+import { deliverySummary } from "@/components/group-orders/delivery-terms";
 import type { Locale } from "@/lib/constants";
 export const dynamic = "force-dynamic";
 export function generateMetadata({ params }: { params: { locale: Locale } }): Metadata {
-  return createPageMetadata({ locale: params.locale, path: "/group-orders", title: params.locale === "zh" ? "MacPherson 鲜果沙冰自取与茶饮团购 | 青云间" : "MacPherson Smoothie Pickup & Tea Group Orders | QING YUN JIAN", description: params.locale === "zh" ? "任选 5 或 10 杯青云间鲜果沙冰与月汐气泡茶，在 MacPherson Mall 自取。办公室茶歇及活动可另行询价。" : "Mix and match 5 or 10 fruit smoothies and Luna Tide sparkling tea for pickup at MacPherson Mall. Office and event tea quotations are also available." });
+  return createPageMetadata({ locale: params.locale, path: "/group-orders", title: params.locale === "zh" ? "MacPherson 办公室茶歇与气泡茶团购 | 青云间" : "Office Tea & Sparkling Tea Group Orders in MacPherson | QING YUN JIAN", description: params.locale === "zh" ? "在新加坡 MacPherson 订购办公室茶歇及活动茶饮。查看气泡茶团购、自取与配送安排，或提交报价需求。" : "Order sparkling tea for office tea breaks and events in Singapore. Collect at MacPherson Mall or request delivery and a group quotation." });
 }
 
 const foodLineTiers = [
@@ -74,6 +75,22 @@ export default async function GroupOrdersPage({ params }: { params: { locale: Lo
   const zh = params.locale === "zh";
   const available = menu.filter(m => m.availability_status === "available");
   return <main className="qyj-playful-orders bg-[#f8f5ed] pb-20 text-forest"><section className="relative overflow-hidden bg-[#eaf0e3] px-5 py-14 md:px-8 md:py-20"><div aria-hidden="true" className="absolute -right-12 -top-16 h-80 w-80 rounded-full bg-[#f9d6c0]/60 blur-2xl" /><div className="relative mx-auto max-w-6xl lg:pr-[380px]"><p className="text-xs font-bold uppercase tracking-[.25em] text-forest/70">{zh ? "青云间 · 团体订购" : "QING YUN JIAN · Tea, together"}</p><h1 className="mt-5 max-w-3xl font-serif text-5xl leading-[1.08] md:text-7xl">{zh ? <>办公室与活动，<br />一起分享好茶。</> : <>Office & event tea.<br />Better together.</>}</h1><p className="mt-6 max-w-xl text-lg leading-8 text-forest/70">{zh ? "办公室的午后、朋友的聚会、值得庆祝的一天。挑选大家喜欢的茶饮，把您的安排交给我们一起确认。" : "An office afternoon, a gathering with friends, a day worth celebrating. Choose your teas and let us help plan the details."}</p><a href="#choose-drinks" className="mt-7 inline-flex rounded-full bg-forest px-7 py-4 font-bold text-white">{zh ? "开始挑选茶饮 ↓" : "Build your tea order ↓"}</a><div className="mt-9 flex flex-wrap gap-3 text-sm">{(zh ? ["办公室茶歇", "聚会与活动", "自取或申请配送"] : ["Office tea breaks", "Gatherings & events", "Collection or delivery request"]).map(label => <span key={label} className="rounded-full border border-forest/15 bg-white/50 px-4 py-2">{label}</span>)}</div><div className="mt-8 flex justify-center gap-3 lg:absolute lg:right-0 lg:top-8 lg:mt-0"><PegasusPortrait name="Luna Tide" className="h-52 w-40 -rotate-6 lg:h-72 lg:w-44" /><PegasusPortrait name="Night Nectar" className="mt-10 h-52 w-36 rotate-6 lg:h-72 lg:w-40" /></div></div></section>
+  <section aria-labelledby="office-tea-heading" className="mx-auto max-w-6xl px-5 pt-12 md:px-8">
+    <div className="rounded-2xl border border-forest/10 bg-white p-6 md:p-8">
+      <h2 id="office-tea-heading" className="font-serif text-3xl">
+        {zh ? "MacPherson 办公室茶歇与气泡茶团购" : "Office tea breaks and sparkling tea group orders in MacPherson"}
+      </h2>
+      <p className="mt-3 max-w-3xl leading-7">
+        {zh
+          ? "青云间为办公室茶歇、会议和活动提供气泡茶及其他茶饮。可在 MacPherson Mall #01-23 自取，也可提交配送和报价需求。"
+          : "QING YUN JIAN offers sparkling tea and other tea drinks for office tea breaks, meetings and events. Collect at MacPherson Mall, #01-23, or request delivery and a quotation."}
+      </p>
+      <p className="mt-3 max-w-3xl leading-7">{deliverySummary[params.locale]}</p>
+      <a href="#choose-drinks" className="focus-ring mt-4 inline-block font-semibold underline">
+        {zh ? "选择饮品并申请报价" : "Choose drinks and request a quotation"}
+      </a>
+    </div>
+  </section>
   <section id="pickup-bundles" aria-labelledby="pickup-bundles-heading" className="mx-auto max-w-6xl px-5 pt-12 md:px-8">
     <div className="rounded-2xl border border-forest/10 bg-white p-6 md:p-8">
       <h2 id="pickup-bundles-heading" className="font-serif text-3xl">
