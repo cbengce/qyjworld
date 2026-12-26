@@ -38,6 +38,7 @@ export async function saveGallery(form: FormData) {
       if (!data?.length) throw new Error("Someone else saved this work. Reload before editing.");
     }
     for (const lang of ["en", "zh"]) {
+      revalidatePath(`/${lang}`);
       revalidatePath(`/${lang}/gallery`);
       revalidatePath(`/${lang}/gallery/${slug}`);
       revalidatePath(`/${lang}/admin/gallery`);

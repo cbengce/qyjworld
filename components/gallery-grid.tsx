@@ -5,12 +5,13 @@ import { useState } from "react";
 import { filterGallery, galleryMedia, galleryTopics, mediaLabels, topicLabels, type GalleryEntry } from "@/lib/gallery-model";
 import type { Locale } from "@/lib/constants";
 
-export function GalleryGrid({ entries, locale }: { entries: GalleryEntry[]; locale: Locale }) {
-  const [media, setMedia] = useState("all");
+export function GalleryGrid({ entries, locale, initialMedia = "all" }: { entries: GalleryEntry[]; locale: Locale; initialMedia?: "all" | "video" }) {
+  const [media, setMedia] = useState<string>(initialMedia);
   const [topic, setTopic] = useState("all");
   const [query, setQuery] = useState("");
   const [tag, setTag] = useState("all");
   const visible = filterGallery(entries, media, topic, query, tag);
+  if (media === "video") visible.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt) || a.order - b.order);
   const tags = [...new Set(entries.flatMap(entry => entry.tags))].sort();
   const zh = locale === "zh";
   const pill = (active: boolean) => `focus-ring min-h-11 rounded-full border px-5 py-2 text-sm font-semibold transition ${active ? "border-forest bg-forest text-white" : "border-forest/15 bg-white text-forest hover:border-forest/50"}`;

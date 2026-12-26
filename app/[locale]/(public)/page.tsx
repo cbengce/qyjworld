@@ -13,6 +13,7 @@ import { StructuredData } from "@/components/structured-data";
 import { getPrimaryStore } from "@/lib/stores";
 import { effectiveStoreHoursForDate, formatEffectiveStoreHours, storeAddressLines, storeDirectionsUrl, storeMapEmbedUrl } from "@/lib/store-types";
 import { getMenuItems } from "@/lib/menu";
+import { getPublicGallery } from "@/lib/gallery";
 
 export function generateMetadata({ params }: { params: { locale: Locale } }): Metadata {
   return createPageMetadata({
@@ -60,9 +61,10 @@ const benefits = ["Daily Member Drink (24–30% OFF)", "Points", "Referral Rewar
 
 export default async function HomePage({ params }: { params: { locale: Locale } }) {
   const zh = params.locale === "zh";
-  const singaporeToday = new Intl.DateTimeFormat("en-CA", {timeZone: "Asia/Singapore",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
-  const isChristmasSeason = singaporeToday >= "2026-11-03" && singaporeToday <= "2026-12-31";
-  const [homepagePromotions, store, featuredDrinks] = await Promise.all([getHomepagePromotions(), getPrimaryStore(), getMenuItems({ featuredOnly: true })]);
+  const singaporeToday = new Intl.DateTimeFormat("sv-SE", {timeZone: "Asia/Singapore",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  const isNewYearSeason = singaporeToday >= "2026-12-26" && singaporeToday <= "2027-01-10";
+  const [homepagePromotions, store, featuredDrinks, gallery] = await Promise.all([getHomepagePromotions(), getPrimaryStore(), getMenuItems({ featuredOnly: true }), getPublicGallery().catch(() => [])]);
+  const latestVideos = gallery.filter(entry => entry.media === "video" && !entry.archived).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt) || a.order - b.order).slice(0, 3);
   const addressLines = store ? storeAddressLines(store) : [];
   const effectiveHours = store ? effectiveStoreHoursForDate(store) : null;
   const hoursDisplay = effectiveHours ? formatEffectiveStoreHours(effectiveHours) : "";
@@ -70,41 +72,27 @@ export default async function HomePage({ params }: { params: { locale: Locale } 
   return (
     <main className="qyj-playful-home bg-[#f8f5ed]">
       <StructuredData data={breadcrumbSchema(params.locale, [{ name: "Home" }])} />
-      {isChristmasSeason ? (
-        <section className="relative overflow-hidden bg-[#7b1024] px-5 py-12 text-white md:px-8 md:py-20" aria-label="QINGYUNJIAN Christmas 2026">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_15%,rgba(255,216,135,0.24),transparent_35%),radial-gradient(circle_at_10%_95%,rgba(9,76,47,0.8),transparent_50%),linear-gradient(125deg,#670d1b,#aa1c32_60%,#143e2f)]" aria-hidden="true" />
-          <div className="relative mx-auto max-w-7xl">
-            <div className="text-center">
-              <div className="mx-auto mb-5 flex max-w-[190px] justify-center rounded-2xl bg-black/85 p-3 shadow-[0_12px_35px_rgba(0,0,0,0.25)]">
-                <Image src="/assets/qing-yun-jian-logo-official.png" width={360} height={360} sizes="190px" alt="QINGYUNJIAN official gold Pegasus logo" className="h-auto w-full object-contain" priority />
+      {isNewYearSeason ? (
+        <section className="relative overflow-hidden bg-[#e4f4ef] px-5 py-12 text-forest md:px-8 md:py-20" aria-label={zh ? "青云间 2027 新年" : "QINGYUNJIAN New Year 2027"}>
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_85%_15%,#fff5d9,transparent_48%),radial-gradient(ellipse_at_10%_90%,#d0ece5,transparent_55%),linear-gradient(120deg,#f9f5e9,#e1f2eb)]" aria-hidden="true" />
+          <div className="relative mx-auto grid max-w-7xl items-center gap-9 lg:grid-cols-[0.95fr_1.05fr]">
+            <div className="text-center lg:text-left">
+              <div className="mx-auto mb-6 w-24 overflow-hidden rounded-2xl bg-black shadow-lg lg:mx-0">
+                <Image src="/assets/qing-yun-jian-logo-official.png" width={360} height={360} sizes="96px" alt="QINGYUNJIAN official gold Pegasus logo" className="h-auto w-full object-contain" priority />
               </div>
-              <p className="text-sm font-bold uppercase tracking-[.25em] text-[#f6d79a]">QINGYUNJIAN · Sparkling Tea Reimagined</p>
-              <p className="mt-4 text-base font-semibold tracking-wider text-[#f8e8c2]">Christmas 2026 · Festive Group Specials</p>
-              <h1 className="mt-4 font-serif text-5xl font-bold leading-tight text-[#ffdfa0] md:text-7xl">{zh ? "红红火火，欢聚圣诞！" : "Sparkle Up Your Christmas!"}</h1>
-              <p className="mx-auto mt-5 max-w-3xl text-lg text-white/90 md:text-xl">{zh ? "办公室圣诞派对、公司年终聚会和节日分享，来杯青云间气泡茶！" : "Festive sparkling tea for office parties, corporate celebrations and holiday gatherings."}</p>
+              <p className="text-xs font-bold uppercase tracking-[.22em] text-[#896628]">Sparkling Tea Reimagined</p>
+              <p className="mt-5 text-lg font-semibold tracking-wider text-[#896628]">{zh ? "新年快乐 · 2027" : "Happy New Year · 2027"}</p>
+              <h1 className="mt-3 font-serif text-5xl font-bold leading-[1.04] text-forest sm:text-6xl md:text-7xl">{zh ? "2027，闪耀启程！" : "Sparkle Up Your 2027!"}</h1>
+              <p className="mx-auto mt-5 max-w-lg text-lg leading-8 text-forest/75 lg:mx-0">{zh ? "新的旅程，从一杯青云间气泡茶开始。与朋友、家人和同事一起，欢庆新年。" : "A fresh year, a new journey. Celebrate with sparkling tea, shared with friends, family and colleagues."}</p>
+              <div className="mt-7 flex flex-wrap justify-center gap-3 lg:justify-start">
+                <ButtonLink href={localizedPath(params.locale, "/links")} className="rounded-full bg-forest px-7 py-3 font-bold text-white">{zh ? "订餐与联系" : "Order & Connect"} →</ButtonLink>
+                <ButtonLink href={localizedPath(params.locale, "/group-orders")} className="rounded-full border border-forest/30 bg-white/80 px-7 py-3 font-bold text-forest">{zh ? "新年团体订购" : "New Year Group Orders"} →</ButtonLink>
+                <ButtonLink href={localizedPath(params.locale, "/menu")} className="rounded-full border border-forest/30 px-7 py-3 font-bold text-forest">{zh ? "查看菜单" : "View Menu"}</ButtonLink>
+              </div>
             </div>
-            <div className="mt-10 grid gap-8 lg:grid-cols-[.78fr_1.22fr] lg:items-center">
-              <div className="mx-auto w-full max-w-lg overflow-hidden rounded-3xl border-4 border-[#e8c37e] bg-[#123d30] p-3 shadow-2xl">
-                <Image src="/assets/story/store-cups-photo-v3.webp" width={1000} height={850} sizes="(min-width:1024px) 430px, 90vw" alt="QINGYUNJIAN branded cups at the store" className="h-auto w-full rounded-2xl" priority />
-              </div>
-              <div className="space-y-4">
-                {[
-                  ["Christmas Mini Celebration", "10 × 500ml", "S$59.90"],
-                  ["Christmas Office Cheer", "20 × 500ml", "S$116.00"],
-                  ["Festive Party Sharing", "40 × 500ml", "S$225.00"]
-                ].map(([name,quantity,price])=>(
-                  <div key={name} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#eac784] bg-[#fff6e6] p-5 text-[#591a28] shadow-lg">
-                    <div><h2 className="font-serif text-2xl font-bold md:text-3xl">{name}</h2><p className="mt-2 text-lg font-semibold">{quantity}</p></div>
-                    <strong className="rounded-xl bg-[#921b32] px-4 py-3 text-3xl text-white md:text-4xl">{price}</strong>
-                  </div>
-                ))}
-                <p className="pt-2 text-center text-base leading-7 text-[#f9e8c7]">Luna Tide · Night Nectar · ClearSky · StillEarth · Scarlet Sky</p>
-                <p className="text-center text-sm leading-6 text-[#ffe9c5]">{zh ? "当天订购须经门店确认库存、产能与配送。12月25日暂不开放预订。" : "Same-day orders are subject to outlet confirmation, product availability and delivery. 25 Dec bookings are currently closed."}</p>
-                <div className="flex flex-col justify-center gap-3 pt-3 sm:flex-row">
-                  <ButtonLink href="https://www.foodline.sg/catering/Qing-Yun-Jian/" className="rounded-full bg-[#f0cf88] px-7 py-3 text-center font-bold text-[#521324] hover:bg-white">{zh ? "通过 FoodLine 订购" : "Order on FoodLine"} →</ButtonLink>
-                  <ButtonLink href={localizedPath(params.locale, "/menu")} className="rounded-full border border-[#f3d6a4] px-7 py-3 text-center font-bold text-white hover:bg-white/10">{zh ? "查看完整菜单" : "View Full Menu"} →</ButtonLink>
-                </div>
-              </div>
+            <div className="overflow-hidden rounded-[2rem] border border-[#c8ab68]/50 bg-white/70 p-3 shadow-[0_20px_65px_rgba(31,87,71,.16)]">
+              <Image src="/assets/hero-pegasus-family-eleven-v1.webp" width={1672} height={941} sizes="(min-width:1024px) 620px, 90vw" alt={zh ? "青云间十一只飞马在云间欢聚" : "The eleven QingyunJian Pegasus characters gathering among clouds"} className="h-auto w-full rounded-[1.4rem]" priority />
+              <p className="py-4 text-center text-xs font-bold uppercase tracking-[.22em] text-[#896628]">Born to Ascend</p>
             </div>
           </div>
         </section>
@@ -140,6 +128,25 @@ export default async function HomePage({ params }: { params: { locale: Locale } 
         </div>
       </section>
 
+
+      {latestVideos.length > 0 && <section id="latest-videos" className="mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-16">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2 className="font-serif text-4xl font-semibold text-forest md:text-5xl">{zh ? "最新视频" : "Latest Videos"}</h2>
+          <ButtonLink href={localizedPath(params.locale, "/gallery") + "?media=video"} className="rounded-full border border-forest/20 bg-white px-6 text-forest">{zh ? "观看全部视频" : "Watch All Videos"} →</ButtonLink>
+        </div>
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {latestVideos.map(entry => (
+            <article key={entry.slug} className="overflow-hidden rounded-3xl border border-forest/10 bg-white shadow-[0_12px_35px_rgba(18,60,47,0.07)]">
+              <video controls playsInline preload="none" poster={entry.thumbnail || undefined} src={entry.asset} className="aspect-[4/5] w-full bg-[#152a24] object-contain" aria-label={entry.title[params.locale]} />
+              <div className="p-5">
+                <h3 className="font-serif text-xl font-semibold text-forest">{entry.title[params.locale]}</h3>
+                <p className="mt-2 line-clamp-2 text-sm leading-6 text-forest/70">{entry.caption[params.locale]}</p>
+                <ButtonLink href={localizedPath(params.locale, "/gallery/" + entry.slug)} className="mt-3 rounded-full border border-forest/20 px-5 text-forest">{zh ? "视频详情" : "Video details"} →</ButtonLink>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>}
 
       <section className="bg-[#f8f5ed] px-5 py-24 md:px-8 md:py-32">
         <div className="qyj-fade-up mx-auto max-w-7xl">
