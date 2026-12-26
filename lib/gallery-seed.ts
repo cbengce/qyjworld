@@ -2,6 +2,93 @@ import type { GalleryEntry } from "@/lib/gallery-model";
 
 export const gallerySeed: GalleryEntry[] = [
   {
+    "slug": "social-2026-12-26-city-stroll",
+    "title": {
+      "en": "A City Stroll Calls for a Tea Break",
+      "zh": "城市漫步，别忘了茶歇"
+    },
+    "caption": {
+      "en": "A city stroll calls for a tea break. QINGYUNJIAN · Sparkling Tea Reimagined. Published on 26 December 2026. This video contains AI-generated creative visuals.",
+      "zh": "城市漫步，别忘了留一点时间喝茶。青云间 · Sparkling Tea Reimagined。2026年12月26日发布。本视频含 AI 生成画面。"
+    },
+    "media": "video",
+    "asset": "/assets/gallery/videos/qyj-city-stroll-20261226.mp4",
+    "thumbnail": "/assets/gallery/videos/qyj-city-stroll-20261226.jpg",
+    "topics": [
+      "brand-store",
+      "tea-series"
+    ],
+    "tags": [
+      "Sparkling Tea",
+      "Tea Break",
+      "AI-generated visuals"
+    ],
+    "state": "published",
+    "archived": false,
+    "order": 0,
+    "source": "Original QINGYUNJIAN social video · 26 Dec 2026 · Social Champ sent post",
+    "updatedAt": "2026-12-26T00:00:00.000Z",
+    "version": 0
+  },
+  {
+    "slug": "social-2026-12-25-wink-sip",
+    "title": {
+      "en": "A Wink and a Sip",
+      "zh": "眨个眼，喝口茶，圣诞快乐"
+    },
+    "caption": {
+      "en": "A wink and a sip. Merry Christmas from QINGYUNJIAN! Originally published on 25 December 2026. This video contains AI-generated creative visuals.",
+      "zh": "眨个眼，喝口茶。圣诞快乐！2026年12月25日发布的节日短片。本视频含 AI 生成画面。"
+    },
+    "media": "video",
+    "asset": "/assets/gallery/videos/qyj-wink-sip-20261225.mp4",
+    "thumbnail": "/assets/gallery/videos/qyj-wink-sip-20261225.jpg",
+    "topics": [
+      "brand-store",
+      "tea-series"
+    ],
+    "tags": [
+      "Sparkling Tea",
+      "Tea Break",
+      "AI-generated visuals"
+    ],
+    "state": "published",
+    "archived": false,
+    "order": 1,
+    "source": "Original QINGYUNJIAN social video · 25 Dec 2026 · Social Champ sent post",
+    "updatedAt": "2026-12-25T00:00:00.000Z",
+    "version": 0
+  },
+  {
+    "slug": "social-2026-12-24-christmas-eve",
+    "title": {
+      "en": "A Little Christmas Eve Magic",
+      "zh": "平安夜的一点小魔法"
+    },
+    "caption": {
+      "en": "A little Christmas Eve magic from QingyunJian. Wishing you a cosy evening and a sparkling tea break. Originally published on 24 December 2026. This video contains AI-generated creative visuals.",
+      "zh": "青云间平安夜的一点小魔法。祝你度过温馨的夜晚，享受气泡茶歇。2026年12月24日发布的节日短片。本视频含 AI 生成画面。"
+    },
+    "media": "video",
+    "asset": "/assets/gallery/videos/qyj-christmas-eve-20261224.mp4",
+    "thumbnail": "/assets/gallery/videos/qyj-christmas-eve-20261224.jpg",
+    "topics": [
+      "brand-store",
+      "tea-series"
+    ],
+    "tags": [
+      "Sparkling Tea",
+      "Tea Break",
+      "AI-generated visuals"
+    ],
+    "state": "published",
+    "archived": false,
+    "order": 2,
+    "source": "Original QINGYUNJIAN social video · 24 Dec 2026 · Social Champ sent post",
+    "updatedAt": "2026-12-24T00:00:00.000Z",
+    "version": 0
+  },
+{
     "slug": "tefuda-card-drop",
     "title": {
       "en": "TEFUDA · Tea & Card Drop",

@@ -52,3 +52,10 @@ export function filterGallery(entries: GalleryEntry[], media = "all", topic = "a
   const q = query.trim().toLocaleLowerCase();
   return entries.filter(e => e.state === "published" && (media === "all" || e.media === media) && (topic === "all" || e.topics.includes(topic as typeof galleryTopics[number])) && (tag === "all" || e.tags.includes(tag)) && (!q || `${e.title.en} ${e.title.zh} ${e.caption.en} ${e.caption.zh} ${e.tags.join(" ")}`.toLocaleLowerCase().includes(q)));
 }
+
+// Social video slugs include the original publication date. Editing a caption
+// or backfilling an older video should not move it ahead of newer releases.
+export function newestVideoFirst(a: GalleryEntry, b: GalleryEntry) {
+  const releaseDate = (entry: GalleryEntry) => entry.slug.match(/^(?:social-)?(\d{4}-\d{2}-\d{2})(?:-|$)/)?.[1] || entry.updatedAt.slice(0, 10);
+  return releaseDate(b).localeCompare(releaseDate(a)) || b.updatedAt.localeCompare(a.updatedAt) || a.order - b.order || a.slug.localeCompare(b.slug);
+}
