@@ -88,7 +88,559 @@ export const gallerySeed: GalleryEntry[] = [
     "updatedAt": "2026-12-24T00:00:00.000Z",
     "version": 0
   },
-{
+  {
+    "slug": "social-2026-12-23-snowy-tea-counter",
+    "title": {
+      "en": "A Snowy Surprise at the Tea Counter",
+      "zh": "茶饮柜台上的雪景惊喜"
+    },
+    "caption": {
+      "en": "A snowy little surprise at the tea counter. Originally published on 23 December 2026. This video contains AI-generated or illustrated creative visuals.",
+      "zh": "茶饮柜台上的一点冰雪惊喜。 2026年12月23日发布。本视频含 AI 生成或创意插画画面。"
+    },
+    "media": "video",
+    "asset": "/assets/gallery/videos/qyj-snowy-tea-counter-20261223.mp4",
+    "thumbnail": "/assets/gallery/videos/qyj-snowy-tea-counter-20261223.jpg",
+    "topics": [
+      "brand-store",
+      "tea-series"
+    ],
+    "tags": [
+      "Sparkling Tea",
+      "Tea Break",
+      "AI-generated visuals"
+    ],
+    "state": "published",
+    "archived": false,
+    "order": 3,
+    "source": "Original QINGYUNJIAN social video · 23 Dec 2026 · Social Champ sent post",
+    "updatedAt": "2026-12-23T00:00:00.000Z",
+    "version": 0
+  },
+  {
+    "slug": "social-2026-12-22-winter-solstice",
+    "title": {
+      "en": "Happy Winter Solstice",
+      "zh": "冬至快乐"
+    },
+    "caption": {
+      "en": "Here's to tangyuan, a cup of tea and time together. Originally published on 22 December 2026. This video contains AI-generated or illustrated creative visuals.",
+      "zh": "雪落窗外，桌上有汤圆，手里有杯茶。愿你和惦记的人围坐一桌。 2026年12月22日发布。本视频含 AI 生成或创意插画画面。"
+    },
+    "media": "video",
+    "asset": "/assets/gallery/videos/qyj-winter-solstice-20261222.mp4",
+    "thumbnail": "/assets/gallery/videos/qyj-winter-solstice-20261222.jpg",
+    "topics": [
+      "brand-store",
+      "tea-series"
+    ],
+    "tags": [
+      "Sparkling Tea",
+      "Tea Break",
+      "AI-generated visuals"
+    ],
+    "state": "published",
+    "archived": false,
+    "order": 4,
+    "source": "Original QINGYUNJIAN social video · 22 Dec 2026 · Social Champ sent post",
+    "updatedAt": "2026-12-22T02:00:00.000Z",
+    "version": 0
+  },
+  {
+    "slug": "social-2026-12-22-snooze-button",
+    "title": {
+      "en": "The Snooze Button Can Wait",
+      "zh": "贪睡按钮可以等等"
+    },
+    "caption": {
+      "en": "Even the snooze button can wait for a tea break. Originally published on 22 December 2026. This video contains AI-generated or illustrated creative visuals.",
+      "zh": "即使是贪睡按钮，也可以为茶歇等一等。 2026年12月22日发布。本视频含 AI 生成或创意插画画面。"
+    },
+    "media": "video",
+    "asset": "/assets/gallery/videos/qyj-snooze-button-20261222.mp4",
+    "thumbnail": "/assets/gallery/videos/qyj-snooze-button-20261222.jpg",
+    "topics": [
+      "brand-store",
+      "tea-series"
+    ],
+    "tags": [
+      "Sparkling Tea",
+      "Tea Break",
+      "AI-generated visuals"
+    ],
+    "state": "published",
+    "archived": false,
+    "order": 5,
+    "source": "Original QINGYUNJIAN social video · 22 Dec 2026 · Social Champ sent post",
+    "updatedAt": "2026-12-22T00:00:00.000Z",
+    "version": 0
+  },
+  {
+    "slug": "social-2026-12-21-tea-break-style",
+    "title": {
+      "en": "Tea Break Style",
+      "zh": "茶歇也有风格"
+    },
+    "caption": {
+      "en": "A little tea-break style, with a cup in hand. Originally published on 21 December 2026. This video contains AI-generated or illustrated creative visuals.",
+      "zh": "手握一杯茶，享受自己的风格。 2026年12月21日发布。本视频含 AI 生成或创意插画画面。"
+    },
+    "media": "video",
+    "asset": "/assets/gallery/videos/qyj-tea-break-style-20261221.mp4",
+    "thumbnail": "/assets/gallery/videos/qyj-tea-break-style-20261221.jpg",
+    "topics": [
+      "brand-store",
+      "tea-series"
+    ],
+    "tags": [
+      "Sparkling Tea",
+      "Tea Break",
+      "AI-generated visuals"
+    ],
+    "state": "published",
+    "archived": false,
+    "order": 6,
+    "source": "Original QINGYUNJIAN social video · 21 Dec 2026 · Social Champ sent post",
+    "updatedAt": "2026-12-21T00:00:00.000Z",
+    "version": 0
+  },
+  {
+    "slug": "social-2026-12-20-crown-and-owl",
+    "title": {
+      "en": "A Crown, an Owl and a Cup of Tea",
+      "zh": "皇冠、猫头鹰与一杯茶"
+    },
+    "caption": {
+      "en": "A crown, an owl, and a quiet cup of tea. Originally published on 20 December 2026. This video contains AI-generated or illustrated creative visuals.",
+      "zh": "皇冠、猫头鹰，与安静的一杯茶。 2026年12月20日发布。本视频含 AI 生成或创意插画画面。"
+    },
+    "media": "video",
+    "asset": "/assets/gallery/videos/qyj-crown-and-owl-20261220.mp4",
+    "thumbnail": "/assets/gallery/videos/qyj-crown-and-owl-20261220.jpg",
+    "topics": [
+      "brand-store",
+      "tea-series"
+    ],
+    "tags": [
+      "Sparkling Tea",
+      "Tea Break",
+      "AI-generated visuals"
+    ],
+    "state": "published",
+    "archived": false,
+    "order": 7,
+    "source": "Original QINGYUNJIAN social video · 20 Dec 2026 · Social Champ sent post",
+    "updatedAt": "2026-12-20T00:00:00.000Z",
+    "version": 0
+  },
+  {
+    "slug": "social-2026-12-19-waterfront-tea",
+    "title": {
+      "en": "A Waterfront Tea Break",
+      "zh": "水岸茶歇"
+    },
+    "caption": {
+      "en": "A waterfront moment, then time for tea. Originally published on 19 December 2026. This video contains AI-generated or illustrated creative visuals.",
+      "zh": "在水岸停留片刻，再来一杯茶。 2026年12月19日发布。本视频含 AI 生成或创意插画画面。"
+    },
+    "media": "video",
+    "asset": "/assets/gallery/videos/qyj-waterfront-tea-20261219.mp4",
+    "thumbnail": "/assets/gallery/videos/qyj-waterfront-tea-20261219.jpg",
+    "topics": [
+      "brand-store",
+      "tea-series"
+    ],
+    "tags": [
+      "Sparkling Tea",
+      "Tea Break",
+      "AI-generated visuals"
+    ],
+    "state": "published",
+    "archived": false,
+    "order": 8,
+    "source": "Original QINGYUNJIAN social video · 19 Dec 2026 · Social Champ sent post",
+    "updatedAt": "2026-12-19T00:00:00.000Z",
+    "version": 0
+  },
+  {
+    "slug": "social-2026-12-18-tea-choreography",
+    "title": {
+      "en": "A Little Tea Break Choreography",
+      "zh": "茶歇的舞步"
+    },
+    "caption": {
+      "en": "A little choreography for your next tea break. Originally published on 18 December 2026. This video contains AI-generated or illustrated creative visuals.",
+      "zh": "用一段舞步迎接下一次茶歇。 2026年12月18日发布。本视频含 AI 生成或创意插画画面。"
+    },
+    "media": "video",
+    "asset": "/assets/gallery/videos/qyj-tea-choreography-20261218.mp4",
+    "thumbnail": "/assets/gallery/videos/qyj-tea-choreography-20261218.jpg",
+    "topics": [
+      "brand-store",
+      "tea-series"
+    ],
+    "tags": [
+      "Sparkling Tea",
+      "Tea Break",
+      "AI-generated visuals"
+    ],
+    "state": "published",
+    "archived": false,
+    "order": 9,
+    "source": "Original QINGYUNJIAN social video · 18 Dec 2026 · Social Champ sent post",
+    "updatedAt": "2026-12-18T00:00:00.000Z",
+    "version": 0
+  },
+  {
+    "slug": "social-2026-12-17-snow-world",
+    "title": {
+      "en": "A Tea Break in a World of Snow",
+      "zh": "雪境中的茶歇"
+    },
+    "caption": {
+      "en": "A tea break, even in a world of snow. Originally published on 17 December 2026. This video contains AI-generated or illustrated creative visuals.",
+      "zh": "即使在冰雪世界，也别忘了茶歇。 2026年12月17日发布。本视频含 AI 生成或创意插画画面。"
+    },
+    "media": "video",
+    "asset": "/assets/gallery/videos/qyj-snow-world-20261217.mp4",
+    "thumbnail": "/assets/gallery/videos/qyj-snow-world-20261217.jpg",
+    "topics": [
+      "brand-store",
+      "tea-series"
+    ],
+    "tags": [
+      "Sparkling Tea",
+      "Tea Break",
+      "AI-generated visuals"
+    ],
+    "state": "published",
+    "archived": false,
+    "order": 10,
+    "source": "Original QINGYUNJIAN social video · 17 Dec 2026 · Social Champ sent post",
+    "updatedAt": "2026-12-17T00:00:00.000Z",
+    "version": 0
+  },
+  {
+    "slug": "social-2026-12-16-meet-luna-tide",
+    "title": {
+      "en": "Meet Luna Tide",
+      "zh": "认识月汐飞马"
+    },
+    "caption": {
+      "en": "An archived promotion introducing the collectible Luna Tide mousepad and Ascend Members WhatsApp community. Originally published on 16 December 2026. This video contains AI-generated or illustrated creative visuals.",
+      "zh": "活动存档：认识月汐飞马收藏鼠标垫及青云间 WhatsApp 会员社群。 2026年12月16日发布。本视频含 AI 生成或创意插画画面。"
+    },
+    "media": "video",
+    "asset": "/assets/gallery/videos/qyj-meet-luna-tide-20261216.mp4",
+    "thumbnail": "/assets/gallery/videos/qyj-meet-luna-tide-20261216.jpg",
+    "topics": [
+      "promotions",
+      "brand-store"
+    ],
+    "tags": [
+      "Luna Tide",
+      "Membership",
+      "Video archive",
+      "AI-generated visuals"
+    ],
+    "state": "published",
+    "archived": true,
+    "order": 11,
+    "source": "Original QINGYUNJIAN social video · 16 Dec 2026 · Social Champ sent post",
+    "updatedAt": "2026-12-16T04:00:00.000Z",
+    "version": 0
+  },
+  {
+    "slug": "social-2026-12-15-macpherson-mousepad",
+    "title": {
+      "en": "Luna Tide Mousepad at MacPherson",
+      "zh": "麦克弗森月汐鼠标垫"
+    },
+    "caption": {
+      "en": "An archived local promotion inviting guests to join the free Ascend Members community; gifts were subject to stock availability. Originally published on 15 December 2026. This video contains AI-generated or illustrated creative visuals.",
+      "zh": "麦克弗森门店活动存档：免费加入会员社群，礼品数量有限，送完即止。 2026年12月15日发布。本视频含 AI 生成或创意插画画面。"
+    },
+    "media": "video",
+    "asset": "/assets/gallery/videos/qyj-macpherson-mousepad-20261215.mp4",
+    "thumbnail": "/assets/gallery/videos/qyj-macpherson-mousepad-20261215.jpg",
+    "topics": [
+      "promotions",
+      "brand-store"
+    ],
+    "tags": [
+      "Luna Tide",
+      "Membership",
+      "Video archive",
+      "AI-generated visuals"
+    ],
+    "state": "published",
+    "archived": true,
+    "order": 12,
+    "source": "Original QINGYUNJIAN social video · 15 Dec 2026 · Social Champ sent post",
+    "updatedAt": "2026-12-15T07:00:00.000Z",
+    "version": 0
+  },
+  {
+    "slug": "social-2026-12-14-paris-daydream",
+    "title": {
+      "en": "A Paris Daydream",
+      "zh": "巴黎白日梦"
+    },
+    "caption": {
+      "en": "White roses, golden light and a QingyunJian tea break. Originally published on 14 December 2026. This video contains AI-generated or illustrated creative visuals.",
+      "zh": "白玫瑰、金色光影，以及青云间茶歇。 2026年12月14日发布。本视频含 AI 生成或创意插画画面。"
+    },
+    "media": "video",
+    "asset": "/assets/gallery/videos/qyj-paris-daydream-20261214.mp4",
+    "thumbnail": "/assets/gallery/videos/qyj-paris-daydream-20261214.jpg",
+    "topics": [
+      "brand-store",
+      "tea-series"
+    ],
+    "tags": [
+      "Sparkling Tea",
+      "Tea Break",
+      "AI-generated visuals"
+    ],
+    "state": "published",
+    "archived": false,
+    "order": 13,
+    "source": "Original QINGYUNJIAN social video · 14 Dec 2026 · Social Champ sent post",
+    "updatedAt": "2026-12-14T00:00:00.000Z",
+    "version": 0
+  },
+  {
+    "slug": "social-2026-12-13-fan-and-sparkling-tea",
+    "title": {
+      "en": "A Fan and Sparkling Tea",
+      "zh": "折扇与气泡茶"
+    },
+    "caption": {
+      "en": "A fan in one hand, sparkling tea in the other. Step into the world of QingyunJian. Originally published on 13 December 2026. This video contains AI-generated or illustrated creative visuals.",
+      "zh": "一手折扇，一手气泡茶，走进青云间的世界。 2026年12月13日发布。本视频含 AI 生成或创意插画画面。"
+    },
+    "media": "video",
+    "asset": "/assets/gallery/videos/qyj-fan-and-sparkling-tea-20261213.mp4",
+    "thumbnail": "/assets/gallery/videos/qyj-fan-and-sparkling-tea-20261213.jpg",
+    "topics": [
+      "brand-store",
+      "tea-series"
+    ],
+    "tags": [
+      "Sparkling Tea",
+      "Tea Break",
+      "AI-generated visuals"
+    ],
+    "state": "published",
+    "archived": false,
+    "order": 14,
+    "source": "Original QINGYUNJIAN social video · 13 Dec 2026 · Social Champ sent post",
+    "updatedAt": "2026-12-13T00:00:00.000Z",
+    "version": 0
+  },
+  {
+    "slug": "social-2026-12-12-tea-break-fanfare",
+    "title": {
+      "en": "A Little Tea Break Fanfare",
+      "zh": "茶歇的小小序曲"
+    },
+    "caption": {
+      "en": "Make your next tea break a QingyunJian moment. Originally published on 12 December 2026. This video contains AI-generated or illustrated creative visuals.",
+      "zh": "把下一次茶歇变成青云间时光。 2026年12月12日发布。本视频含 AI 生成或创意插画画面。"
+    },
+    "media": "video",
+    "asset": "/assets/gallery/videos/qyj-tea-break-fanfare-20261212.mp4",
+    "thumbnail": "/assets/gallery/videos/qyj-tea-break-fanfare-20261212.jpg",
+    "topics": [
+      "brand-store",
+      "tea-series"
+    ],
+    "tags": [
+      "Sparkling Tea",
+      "Tea Break",
+      "AI-generated visuals"
+    ],
+    "state": "published",
+    "archived": false,
+    "order": 15,
+    "source": "Original QINGYUNJIAN social video · 12 Dec 2026 · Social Champ sent post",
+    "updatedAt": "2026-12-12T00:00:00.000Z",
+    "version": 0
+  },
+  {
+    "slug": "social-2026-12-11-leaf-to-cup",
+    "title": {
+      "en": "From Tea Leaves to a Cup",
+      "zh": "从茶叶到茶汤"
+    },
+    "caption": {
+      "en": "See how a cup of tea is brewed. Originally published on 11 December 2026. This video contains AI-generated or illustrated creative visuals.",
+      "zh": "看看一杯茶如何泡成。 2026年12月11日发布。本视频含 AI 生成或创意插画画面。"
+    },
+    "media": "video",
+    "asset": "/assets/gallery/videos/qyj-leaf-to-cup-20261211.mp4",
+    "thumbnail": "/assets/gallery/videos/qyj-leaf-to-cup-20261211.jpg",
+    "topics": [
+      "tea-series"
+    ],
+    "tags": [
+      "Tea knowledge",
+      "Tea preparation",
+      "Creative visuals"
+    ],
+    "state": "published",
+    "archived": false,
+    "order": 16,
+    "source": "Original QINGYUNJIAN social video · 11 Dec 2026 · Social Champ sent post",
+    "updatedAt": "2026-12-11T08:30:00.000Z",
+    "version": 0
+  },
+  {
+    "slug": "social-2026-12-11-quiet-moment",
+    "title": {
+      "en": "A Quiet Moment for Yourself",
+      "zh": "留一点安静给自己"
+    },
+    "caption": {
+      "en": "Take a quiet moment for yourself. Your next QingyunJian tea break is waiting. Originally published on 11 December 2026. This video contains AI-generated or illustrated creative visuals.",
+      "zh": "给自己一点安静，青云间茶歇等着你。 2026年12月11日发布。本视频含 AI 生成或创意插画画面。"
+    },
+    "media": "video",
+    "asset": "/assets/gallery/videos/qyj-quiet-moment-20261211.mp4",
+    "thumbnail": "/assets/gallery/videos/qyj-quiet-moment-20261211.jpg",
+    "topics": [
+      "brand-store",
+      "tea-series"
+    ],
+    "tags": [
+      "Sparkling Tea",
+      "Tea Break",
+      "AI-generated visuals"
+    ],
+    "state": "published",
+    "archived": false,
+    "order": 17,
+    "source": "Original QINGYUNJIAN social video · 11 Dec 2026 · Social Champ sent post",
+    "updatedAt": "2026-12-11T00:00:00.000Z",
+    "version": 0
+  },
+  {
+    "slug": "social-2026-12-10-inside-tea-leaves",
+    "title": {
+      "en": "What's Inside Tea Leaves?",
+      "zh": "茶叶里有什么？"
+    },
+    "caption": {
+      "en": "Get to know the ingredients behind a cup of tea. Originally published on 10 December 2026. This video contains AI-generated or illustrated creative visuals.",
+      "zh": "一起来认识一杯茶背后的成分。 2026年12月10日发布。本视频含 AI 生成或创意插画画面。"
+    },
+    "media": "video",
+    "asset": "/assets/gallery/videos/qyj-inside-tea-leaves-20261210.mp4",
+    "thumbnail": "/assets/gallery/videos/qyj-inside-tea-leaves-20261210.jpg",
+    "topics": [
+      "tea-series"
+    ],
+    "tags": [
+      "Tea knowledge",
+      "Tea preparation",
+      "Creative visuals"
+    ],
+    "state": "published",
+    "archived": false,
+    "order": 18,
+    "source": "Original QINGYUNJIAN social video · 10 Dec 2026 · Social Champ sent post",
+    "updatedAt": "2026-12-10T08:30:00.000Z",
+    "version": 0
+  },
+  {
+    "slug": "social-2026-12-10-tea-magic",
+    "title": {
+      "en": "A Little Tea Magic",
+      "zh": "茶歇的小魔法"
+    },
+    "caption": {
+      "en": "A little surprise. Make everyday moments more memorable with QingyunJian. Originally published on 10 December 2026. This video contains AI-generated or illustrated creative visuals.",
+      "zh": "一点小惊喜，让日常时光更难忘。 2026年12月10日发布。本视频含 AI 生成或创意插画画面。"
+    },
+    "media": "video",
+    "asset": "/assets/gallery/videos/qyj-tea-magic-20261210.mp4",
+    "thumbnail": "/assets/gallery/videos/qyj-tea-magic-20261210.jpg",
+    "topics": [
+      "brand-store",
+      "tea-series"
+    ],
+    "tags": [
+      "Sparkling Tea",
+      "Tea Break",
+      "AI-generated visuals"
+    ],
+    "state": "published",
+    "archived": false,
+    "order": 19,
+    "source": "Original QINGYUNJIAN social video · 10 Dec 2026 · Social Champ sent post",
+    "updatedAt": "2026-12-10T00:00:00.000Z",
+    "version": 0
+  },
+  {
+    "slug": "social-2026-12-09-luna-mousepad-claim",
+    "title": {
+      "en": "Claim Your Luna Tide Mousepad",
+      "zh": "领取月汐鼠标垫"
+    },
+    "caption": {
+      "en": "An archived promotion inviting guests to join the Ascend Members WhatsApp community and claim a Luna Tide mousepad, while stocks last. Originally published on 9 December 2026. This video contains AI-generated or illustrated creative visuals.",
+      "zh": "活动存档：免费加入青云间 WhatsApp 会员社群，领取月汐鼠标垫，送完即止。 2026年12月9日发布。本视频含 AI 生成或创意插画画面。"
+    },
+    "media": "video",
+    "asset": "/assets/gallery/videos/qyj-luna-mousepad-claim-20261209.mp4",
+    "thumbnail": "/assets/gallery/videos/qyj-luna-mousepad-claim-20261209.jpg",
+    "topics": [
+      "promotions",
+      "brand-store"
+    ],
+    "tags": [
+      "Luna Tide",
+      "Membership",
+      "Video archive",
+      "AI-generated visuals"
+    ],
+    "state": "published",
+    "archived": true,
+    "order": 20,
+    "source": "Original QINGYUNJIAN social video · 9 Dec 2026 · Social Champ sent post",
+    "updatedAt": "2026-12-09T04:00:00.000Z",
+    "version": 0
+  },
+  {
+    "slug": "social-2026-12-09-tea-break-close-up",
+    "title": {
+      "en": "Your Next Tea Break, Up Close",
+      "zh": "下一次茶歇，近距离"
+    },
+    "caption": {
+      "en": "Take a little moment for yourself with QingyunJian. Originally published on 9 December 2026. This video contains AI-generated or illustrated creative visuals.",
+      "zh": "给自己一点时间，享受青云间茶歇。 2026年12月9日发布。本视频含 AI 生成或创意插画画面。"
+    },
+    "media": "video",
+    "asset": "/assets/gallery/videos/qyj-tea-break-close-up-20261209.mp4",
+    "thumbnail": "/assets/gallery/videos/qyj-tea-break-close-up-20261209.jpg",
+    "topics": [
+      "brand-store",
+      "tea-series"
+    ],
+    "tags": [
+      "Sparkling Tea",
+      "Tea Break",
+      "AI-generated visuals"
+    ],
+    "state": "published",
+    "archived": false,
+    "order": 21,
+    "source": "Original QINGYUNJIAN social video · 9 Dec 2026 · Social Champ sent post",
+    "updatedAt": "2026-12-09T00:00:00.000Z",
+    "version": 0
+  },
+  {
     "slug": "tefuda-card-drop",
     "title": {
       "en": "TEFUDA · Tea & Card Drop",
