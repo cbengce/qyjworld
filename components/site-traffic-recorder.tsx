@@ -2,6 +2,7 @@
 import { useEffect, useRef } from "react";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
+import { linkChannel } from "@/lib/link-hub";
 import { isPublicTrafficPath, trafficSource, type TrafficEvent } from "@/lib/site-traffic";
 
 const GA_MEASUREMENT_ID = "G-1T3GRNDRG3";
@@ -46,8 +47,8 @@ export function SiteTrafficRecorder() {
     if (!source.current) {
       const search = new URLSearchParams(window.location.search);
       if (/^\/links\/?$/.test(path) && !search.has("utm_source")) {
-        const alias = search.get("source")?.trim().toLowerCase();
-        if (alias && ["tiktok", "instagram", "facebook", "xiaohongshu"].includes(alias)) search.set("utm_source", alias);
+        const alias = linkChannel({ source: search.get("source") ?? undefined });
+        if (alias) search.set("utm_source", alias);
       }
       source.current = trafficSource(document.referrer, search.toString());
     }

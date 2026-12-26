@@ -30,7 +30,9 @@ export default async function LinksPage({ searchParams }: { searchParams: LinkSe
     tiktok: process.env.GRAB_SMART_LINK_TIKTOK,
     instagram: process.env.GRAB_SMART_LINK_INSTAGRAM,
     facebook: process.env.GRAB_SMART_LINK_FACEBOOK,
-    xiaohongshu: process.env.GRAB_SMART_LINK_XIAOHONGSHU
+    xiaohongshu: process.env.GRAB_SMART_LINK_XIAOHONGSHU,
+    whatsapp: process.env.GRAB_SMART_LINK_WHATSAPP,
+    google_maps: process.env.GRAB_SMART_LINK_GOOGLE_MAPS
   }, process.env.GRAB_SMART_LINK_DEFAULT);
   const foodpanda = httpsLink(process.env.FOODPANDA_ORDER_URL, ["www.foodpanda.sg", "foodpanda.sg"]) || DEFAULT_FOODPANDA_LINK;
   const community = httpsLink(getAscendCommunityInviteUrl(), ["chat.whatsapp.com"]);
