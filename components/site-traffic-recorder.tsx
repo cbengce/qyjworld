@@ -43,7 +43,14 @@ export function SiteTrafficRecorder() {
 
   useEffect(() => {
     if (!path || !isPublicTrafficPath(path) || navigator.webdriver || navigator.doNotTrack === "1" || (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl) return;
-    if (!source.current) source.current = trafficSource(document.referrer, window.location.search);
+    if (!source.current) {
+      const search = new URLSearchParams(window.location.search);
+      if (/^\/links\/?$/.test(path) && !search.has("utm_source")) {
+        const alias = search.get("source")?.trim().toLowerCase();
+        if (alias && ["tiktok", "instagram", "facebook", "xiaohongshu"].includes(alias)) search.set("utm_source", alias);
+      }
+      source.current = trafficSource(document.referrer, search.toString());
+    }
     const send = (event: TrafficEvent["event"]) => {
       const value: TrafficEvent = { eventId: crypto.randomUUID(), event, path, source: source.current!, device: window.innerWidth < 768 ? "mobile" : "desktop" };
       void fetch("/api/site-traffic", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(value), credentials: "omit", keepalive: true }).catch(() => {});
@@ -56,9 +63,17 @@ export function SiteTrafficRecorder() {
       if (!anchor) return;
       const url = new URL((anchor as HTMLAnchorElement).href, window.location.origin);
       const analytics = window as AnalyticsWindow;
-      if (url.hostname === "order.qyjworld.com") {
+      const hubLink = /^\/links\/?$/.test(path) ? (anchor as HTMLAnchorElement).dataset.hubLink : undefined;
+      if (hubLink && ["pickup", "grabfood", "foodpanda", "website", "community", "group", "visit"].includes(hubLink)) {
+        if (!analytics[GA_DISABLE_KEY]) analytics.gtag?.("event", "link_hub_click", { link_destination: hubLink, traffic_source: source.current, transport_type: "beacon" });
+      }
+      if (url.hostname === "order.qyjworld.com" || hubLink === "pickup") {
         send("order_click");
         if (!analytics[GA_DISABLE_KEY]) analytics.gtag?.("event", "online_order_click");
+      } else if (hubLink === "grabfood") {
+        if (!analytics[GA_DISABLE_KEY]) analytics.gtag?.("event", "grabfood_order_click", { traffic_source: source.current, transport_type: "beacon" });
+      } else if (hubLink === "foodpanda") {
+        if (!analytics[GA_DISABLE_KEY]) analytics.gtag?.("event", "foodpanda_order_click", { traffic_source: source.current, transport_type: "beacon" });
       } else if (url.hostname === "www.foodline.sg" && /^\/catering\/Qing-Yun-Jian(?:\/|$)/i.test(url.pathname)) {
         if (!analytics[GA_DISABLE_KEY]) analytics.gtag?.("event", "foodline_order_click");
       } else if (url.hostname === "chat.whatsapp.com") {
