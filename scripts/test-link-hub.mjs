@@ -15,4 +15,13 @@ assert.equal(httpsLink("https://r.grab.com@evil.example/test", ["r.grab.com"]), 
 assert.equal(httpsLink("https://r.grab.com:8443/o/test", ["r.grab.com"]), null);
 assert.equal(taggedInternalPath("/en/group-orders", "tiktok"), "/en/group-orders?utm_source=tiktok");
 assert.equal(taggedInternalPath("/en", null), "/en");
+assert.equal(linkChannel({ utm_source: " WhatsApp " }), "whatsapp");
+assert.equal(linkChannel({ source: "google_maps" }), "google_maps");
+assert.equal(grabLink("whatsapp", {}), "https://r.grab.com/o/sI1qE2Li");
+assert.equal(grabLink("google_maps", {}), "https://r.grab.com/o/whkYlaLg");
+assert.equal(grabLink("whatsapp", { whatsapp: "https://r.grab.com/o/override" }), "https://r.grab.com/o/override");
+assert.equal(grabLink("google_maps", { google_maps: "https://r.grab.com.evil.example/o/test" }), "https://r.grab.com/o/whkYlaLg");
+assert.equal(grabLink("tiktok", {}), DEFAULT_GRAB_LINK);
+assert.equal(taggedInternalPath("/en", "whatsapp"), "/en?utm_source=whatsapp");
+assert.equal(taggedInternalPath("/en/group-orders", "google_maps"), "/en/group-orders?utm_source=google_maps");
 console.log("Link hub routing tests passed.");
