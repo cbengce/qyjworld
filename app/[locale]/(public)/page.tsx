@@ -14,6 +14,10 @@ import { getPrimaryStore } from "@/lib/stores";
 import { effectiveStoreHoursForDate, formatEffectiveStoreHours, storeAddressLines, storeDirectionsUrl, storeMapEmbedUrl } from "@/lib/store-types";
 import { getMenuItems } from "@/lib/menu";
 import { getPublicGallery } from "@/lib/gallery";
+import { newestVideoFirst } from "@/lib/gallery-model";
+
+// The gallery is owner-managed; render live so new publications appear immediately.
+export const dynamic = "force-dynamic";
 
 export function generateMetadata({ params }: { params: { locale: Locale } }): Metadata {
   return createPageMetadata({
@@ -63,8 +67,8 @@ export default async function HomePage({ params }: { params: { locale: Locale } 
   const zh = params.locale === "zh";
   const singaporeToday = new Intl.DateTimeFormat("sv-SE", {timeZone: "Asia/Singapore",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
   const isNewYearSeason = singaporeToday >= "2026-12-26" && singaporeToday <= "2027-01-10";
-  const [homepagePromotions, store, featuredDrinks, gallery] = await Promise.all([getHomepagePromotions(), getPrimaryStore(), getMenuItems({ featuredOnly: true }), getPublicGallery().catch(() => [])]);
-  const latestVideos = gallery.filter(entry => entry.media === "video" && !entry.archived).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt) || a.order - b.order).slice(0, 3);
+  const [homepagePromotions, store, featuredDrinks, gallery] = await Promise.all([getHomepagePromotions(), getPrimaryStore(), getMenuItems({ featuredOnly: true }), getPublicGallery().catch(error => { console.error("Homepage gallery unavailable", error); return []; })]);
+  const latestVideos = gallery.filter(entry => entry.media === "video" && !entry.archived).sort(newestVideoFirst).slice(0, 3);
   const addressLines = store ? storeAddressLines(store) : [];
   const effectiveHours = store ? effectiveStoreHoursForDate(store) : null;
   const hoursDisplay = effectiveHours ? formatEffectiveStoreHours(effectiveHours) : "";
@@ -129,12 +133,12 @@ export default async function HomePage({ params }: { params: { locale: Locale } 
       </section>
 
 
-      {latestVideos.length > 0 && <section id="latest-videos" className="mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-16">
+      {<section id="latest-videos" className="mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-16">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 className="font-serif text-4xl font-semibold text-forest md:text-5xl">{zh ? "最新视频" : "Latest Videos"}</h2>
           <ButtonLink href={localizedPath(params.locale, "/gallery") + "?media=video"} className="rounded-full border border-forest/20 bg-white px-6 text-forest">{zh ? "观看全部视频" : "Watch All Videos"} →</ButtonLink>
         </div>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {latestVideos.length > 0 && <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {latestVideos.map(entry => (
             <article key={entry.slug} className="overflow-hidden rounded-3xl border border-forest/10 bg-white shadow-[0_12px_35px_rgba(18,60,47,0.07)]">
               <video controls playsInline preload="none" poster={entry.thumbnail || undefined} src={entry.asset} className="aspect-[4/5] w-full bg-[#152a24] object-contain" aria-label={entry.title[params.locale]} />
@@ -145,7 +149,7 @@ export default async function HomePage({ params }: { params: { locale: Locale } 
               </div>
             </article>
           ))}
-        </div>
+        </div>}
       </section>}
 
       <section className="bg-[#f8f5ed] px-5 py-24 md:px-8 md:py-32">
