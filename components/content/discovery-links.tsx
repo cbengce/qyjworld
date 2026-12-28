@@ -13,6 +13,6 @@ export function DiscoveryLinks({ locale }: { locale: Locale }) {
         <h3 className="font-serif text-2xl leading-tight text-forest">{entry.title}</h3><p className="mt-3 text-sm leading-6 text-forest/70">{entry.description}</p><span className="mt-4 block text-sm font-bold text-forest">{zh ? "阅读指南 →" : "Read the guide →"}</span>
       </Link>;
     })}</div>
-    <div className="mt-6 flex flex-wrap gap-6 font-semibold text-forest underline"><Link href={`/${locale}/menu`}>{zh ? "现行菜单" : "Current tea menu"}</Link><Link href={`/${locale}/group-orders`}>{zh ? "办公室与活动团体订购" : "Office & event group orders"}</Link><Link href={`/${locale}/guides`}>{zh ? "所有指南" : "All tea guides"}</Link></div>
+    <div className="mt-6 flex flex-wrap gap-6 font-semibold text-forest underline"><Link href={`/${locale}/menu`}>{zh ? "现行菜单" : "Current tea menu"}</Link><Link href={`/${locale}/group-orders#choose-drinks`}>{zh ? "申请办公室与活动团购报价" : "Request an office or event tea quotation"}</Link><Link href={`/${locale}/guides`}>{zh ? "所有指南" : "All tea guides"}</Link></div>
   </section>;
 }
