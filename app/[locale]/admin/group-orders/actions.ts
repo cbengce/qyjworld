@@ -19,7 +19,7 @@ export async function updateGroupOrder(form: FormData) {
     if (error || !data) throw new Error("Order record could not be loaded.");
     const record = data.payload_json as GroupOrderRecord;
     if (record.version !== version) throw new Error("Someone else changed this order. Reload it before saving.");
-    const revised = reviseGroupOrder(record, status, Number(form.get("drinks")), Number(form.get("delivery")), String(form.get("notes") || "").trim(), user.id);
+    const revised = reviseGroupOrder(record, status, Number(form.get("drinks")), Number(form.get("delivery")), String(form.get("notes") || "").trim(), user.id, String(form.get("paymentReference") || "").trim() || record.paymentReference);
     const { data: updated, error: updateError } = await service.from("webhook_events").update({ payload_json: revised }).eq("id", id).eq("provider", GROUP_ORDER_PROVIDER).eq("payload_json->>version", String(version)).select("id");
     if (updateError) throw new Error("The update could not be saved.");
     if (!updated?.length) throw new Error("Someone else changed this order. Reload it before saving.");

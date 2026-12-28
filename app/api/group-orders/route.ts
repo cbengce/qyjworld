@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
       if (readError || !existing || existing.payload_hash !== hash || (existing.payload_json.authUserId ?? null) !== record.authUserId) return NextResponse.json({ error: "This request has changed. Refresh the page to submit a new request." }, { status: 409 });
       record = existing.payload_json;
     } else if (error) throw error;
-    return NextResponse.json({ reference: record.reference, totalCups: record.totalCups, status: record.status }, { status: 201, headers: { "Cache-Control": "no-store" } });
+    return NextResponse.json({ reference: record.reference, totalCups: record.totalCups, status: record.status }, { status: error?.code === "23505" ? 200 : 201, headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     if (error instanceof SyntaxError) return NextResponse.json({ error: "Invalid request." }, { status: 400 });
     console.error("[GROUP_ORDER_SAVE_FAILED]", error instanceof Error ? error.message : "Database operation failed");
