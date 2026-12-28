@@ -67,11 +67,14 @@ export default async function MenuPage({ params }: { params: { locale: Locale } 
             className="focus-ring inline-flex min-h-11 items-center rounded-full bg-forest px-6 py-2 text-sm font-bold text-white"
             href={store.ordering_url}
           >
-            {params.locale === "zh" ? "在线点单" : "Order online"}
+            {params.locale === "zh" ? "在线下单 · 门店自取" : "Order online for pickup"}
           </a>
         </div>
       )}
-      <div className="bg-[#f8f5ed] px-5 py-3 text-center">
+      <div className="flex flex-wrap justify-center gap-x-4 bg-[#f8f5ed] px-5 py-3 text-center">
+        <Link href={`/${params.locale}/group-orders#choose-drinks`} className="focus-ring inline-flex min-h-11 items-center rounded-full px-4 font-bold text-forest underline">
+          {params.locale === "zh" ? "办公室及活动团购报价" : "Request an office or event tea quotation"}
+        </Link>
         <Link href={`/${params.locale}/group-orders#pickup-bundles`} className="focus-ring inline-flex min-h-11 items-center rounded-full px-4 font-bold text-forest underline">
           {params.locale === "zh" ? "鲜果沙冰与月汐 · 5 或 10 杯自取组合" : "Fruit smoothies and Luna Tide · 5- or 10-cup pickup bundles"}
         </Link>

@@ -89,8 +89,8 @@ export default async function HomePage({ params }: { params: { locale: Locale } 
               <h1 className="mt-3 font-serif text-5xl font-bold leading-[1.04] text-forest sm:text-6xl md:text-7xl">{zh ? "2027，闪耀启程！" : "Sparkle Up Your 2027!"}</h1>
               <p className="mx-auto mt-5 max-w-lg text-lg leading-8 text-forest/75 lg:mx-0">{zh ? "新的旅程，从一杯青云间气泡茶开始。与朋友、家人和同事一起，欢庆新年。" : "A fresh year, a new journey. Celebrate with sparkling tea, shared with friends, family and colleagues."}</p>
               <div className="mt-7 flex flex-wrap justify-center gap-3 lg:justify-start">
-                <ButtonLink href={localizedPath(params.locale, "/links")} className="rounded-full bg-forest px-7 py-3 font-bold text-white">{zh ? "订餐与联系" : "Order & Connect"} →</ButtonLink>
-                <ButtonLink href={localizedPath(params.locale, "/group-orders")} className="rounded-full border border-forest/30 bg-white/80 px-7 py-3 font-bold text-forest">{zh ? "新年团体订购" : "New Year Group Orders"} →</ButtonLink>
+                <ButtonLink href={store?.ordering_url || localizedPath(params.locale, "/menu")} className="rounded-full bg-forest px-7 py-3 font-bold text-white">{store?.ordering_url ? (zh ? "在线下单 · 门店自取" : "Order for pickup") : (zh ? "查看茶饮菜单" : "View tea menu")} →</ButtonLink>
+                <ButtonLink href={`${localizedPath(params.locale, "/group-orders")}#choose-drinks`} className="rounded-full border border-forest/30 bg-white/80 px-7 py-3 font-bold text-forest">{zh ? "申请团购报价" : "Request a group quotation"} →</ButtonLink>
                 <ButtonLink href={localizedPath(params.locale, "/menu")} className="rounded-full border border-forest/30 px-7 py-3 font-bold text-forest">{zh ? "查看菜单" : "View Menu"}</ButtonLink>
               </div>
             </div>
@@ -128,7 +128,7 @@ export default async function HomePage({ params }: { params: { locale: Locale } 
       <section className="mx-auto max-w-7xl px-5 py-10 md:px-8">
         <div className="flex flex-col justify-between gap-6 qyj-together bg-[#e6edde] p-7 md:flex-row md:items-center md:p-10">
           <PegasusPortrait name="Cloudlift" className="h-36 w-36 shrink-0" /><div><p className="text-xs font-bold uppercase tracking-[.2em] text-forest/65">{params.locale === "zh" ? "青云间 · 团体订购" : "Tea, together"}</p><h2 className="mt-3 font-serif text-3xl text-forest md:text-4xl">{params.locale === "zh" ? "好茶，一起分享。" : "Bring a little tea to the whole team."}</h2><p className="mt-3 max-w-xl text-forest/70">{params.locale === "zh" ? "办公室茶歇、朋友聚会与活动。选择茶饮和杯数，提交您的团单需求。" : "Office tea breaks, gatherings and events. Choose your drinks and send us your group order request."}</p></div>
-          <ButtonLink href={localizedPath(params.locale, "/group-orders")}>{params.locale === "zh" ? "团体订购 →" : "Explore group orders →"}</ButtonLink>
+          <ButtonLink href={`${localizedPath(params.locale, "/group-orders")}#choose-drinks`}>{zh ? "申请团购报价 →" : "Request a group quotation →"}</ButtonLink>
         </div>
       </section>
 
