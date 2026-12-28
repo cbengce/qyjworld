@@ -34,7 +34,12 @@ function createNextConfig(phase) {
       remotePatterns: getSupabaseImagePatterns()
     },
     async redirects() {
-      return ["healthy-beverages", "tea-benefits"].map(slug => ({ source: `/:locale(en|zh)/categories/${slug}`, destination: "/:locale/categories/tea-ingredients", permanent: true }));
+      return [
+        { source: "/:locale(en|zh)/links", destination: "/links", permanent: true },
+        ...["healthy-beverages", "tea-benefits"].map(slug => ({
+          source: `/:locale(en|zh)/categories/${slug}`, destination: "/:locale/categories/tea-ingredients", permanent: true
+        }))
+      ];
     },
     async headers() {
       return [

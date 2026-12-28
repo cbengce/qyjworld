@@ -44,7 +44,7 @@ export function Footer({ locale, store }: { locale: Locale; store: PublicStore |
             <Link className="transition duration-300 hover:translate-x-1 hover:text-white" href={localizedPath(locale, "/menu")}>{locale === "zh" ? "菜单" : "Menu"}</Link>
             <Link className="transition duration-300 hover:translate-x-1 hover:text-white" href={localizedPath(locale, "/group-orders")}>{locale === "zh" ? "团体订购" : "Group Orders"}</Link>
             {store?.ordering_url && <Link className="transition duration-300 hover:translate-x-1 hover:text-white" href={store.ordering_url}>{locale === "zh" ? "在线订购" : "Order Online"}</Link>}
-            <Link className="transition duration-300 hover:translate-x-1 hover:text-white" href={localizedPath(locale, "/links")}>{locale === "zh" ? "订餐与联系" : "Order & Connect"}</Link>
+            <Link className="transition duration-300 hover:translate-x-1 hover:text-white" href={"/links"}>{locale === "zh" ? "订餐与联系" : "Order & Connect"}</Link>
             <Link className="transition duration-300 hover:translate-x-1 hover:text-white" href={localizedPath(locale, "/promotions")}>{locale === "zh" ? "活动资讯" : "Promotions"}</Link>
             <Link className="transition duration-300 hover:translate-x-1 hover:text-white" href={localizedPath(locale, "/membership")}>{locale === "zh" ? "会员" : "Membership"}</Link>
             <Link className="transition duration-300 hover:translate-x-1 hover:text-white" href={localizedPath(locale, "/ascend")}>{locale === "zh" ? "茶饮性格测试（英文）" : "Discover Your Tea Profile"}</Link>

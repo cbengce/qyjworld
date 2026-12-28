@@ -22,7 +22,7 @@ export function Header({ locale, orderingUrl, account }: { locale: Locale; order
     { label: locale === "zh" ? "团体订购" : "Group Orders", href: localizedPath(locale, "/group-orders") },
     { label: locale === "zh" ? "会员" : "Membership", href: localizedPath(locale, "/membership") },
     ...(orderingUrl ? [{ label: locale === "zh" ? "在线订购" : "Order Online", href: orderingUrl }] : []),
-    { label: locale === "zh" ? "订餐与联系" : "Order & Connect", href: localizedPath(locale, "/links") },
+    { label: locale === "zh" ? "订餐与联系" : "Order & Connect", href: "/links" },
     { label: locale === "zh" ? "我们的故事" : "Our Story", href: localizedPath(locale, "/about") },
     { label: locale === "zh" ? "青云间画廊" : "Art Gallery", href: localizedPath(locale, "/gallery") },
     { label: locale === "zh" ? "到店指南" : "Visit Us", href: localizedPath(locale, "/contact") },
@@ -59,7 +59,7 @@ export function Header({ locale, orderingUrl, account }: { locale: Locale; order
             <Link
               key={item.href}
               aria-current={pathname === item.href ? "page" : undefined}
-              className={`transition duration-300 ${item.href === localizedPath(locale, "/links") ? "rounded-full border border-forest/30 bg-white px-3 py-2 whitespace-nowrap text-forest" : ""} ${transparentOnHero ? "hover:text-white" : "hover:text-forest"} ${
+              className={`transition duration-300 ${item.href === "/links" ? "rounded-full border border-forest/30 bg-white px-3 py-2 whitespace-nowrap text-forest" : ""} ${transparentOnHero ? "hover:text-white" : "hover:text-forest"} ${
                 pathname === item.href ? (transparentOnHero ? "text-white" : "text-forest") : ""
               }`}
               href={item.href}
@@ -103,7 +103,7 @@ export function Header({ locale, orderingUrl, account }: { locale: Locale; order
       </div>
       <nav aria-label={locale === "zh" ? "快捷导航" : "Quick navigation"} className="flex flex-wrap justify-end gap-2 px-3 pb-3 sm:px-5 xl:hidden">
         <LanguageSwitch locale={locale} />
-        <Link href={localizedPath(locale, "/links")} className="focus-ring inline-flex min-h-11 items-center rounded-full border border-forest/30 bg-white px-4 text-xs font-bold text-forest">{locale === "zh" ? "订餐与联系" : "Order & Connect"}</Link>
+        <Link href={"/links"} className="focus-ring inline-flex min-h-11 items-center rounded-full border border-forest/30 bg-white px-4 text-xs font-bold text-forest">{locale === "zh" ? "订餐与联系" : "Order & Connect"}</Link>
         <Link href={localizedPath(locale, "/menu")} className="focus-ring inline-flex min-h-11 items-center rounded-full border border-forest/20 px-4 text-xs font-bold">{locale === "zh" ? "菜单" : "Menu"}</Link>
         <Link href={localizedPath(locale, "/group-orders")} className="focus-ring inline-flex min-h-11 items-center justify-center rounded-full bg-forest px-4 text-xs font-bold text-white">{locale === "zh" ? "团体订购" : "Group Orders"}</Link>
         <Link href={localizedPath(locale, "/about")} className={`focus-ring inline-flex min-h-11 items-center justify-center rounded-full border px-4 text-xs font-bold ${transparentOnHero ? "border-white/40 text-white" : "border-forest/20 text-forest"}`}>
