@@ -4,7 +4,7 @@ import { DeliveryTerms } from "./delivery-terms";
 import { PegasusPortrait } from "@/components/pegasus-portrait";
 import { useEffect, useRef, useState } from "react";
 import type { MenuItem } from "@/lib/menu-types";
-import { groupOrderSources, groupOrderSourceLabels, sourceFromSearch, type GroupOrderSource } from "@/lib/group-order-source";
+import { groupOrderSources, groupOrderSourceLabels, isShortVideoSource, rememberGroupOrderAttribution, type GroupOrderSource } from "@/lib/group-order-source";
 export function GroupOrderForm({ menu, locale, storeName, contact }: { menu: MenuItem[]; locale: string; storeName: string; contact?: { name: string; email: string; phone: string } }) {
   const zh = locale === "zh";
   const [quantities, setQuantities] = useState<Record<string, number>>({});
@@ -14,7 +14,12 @@ export function GroupOrderForm({ menu, locale, storeName, contact }: { menu: Men
   const [receipt, setReceipt] = useState<{ reference: string; totalCups: number } | null>(null);
   const [source, setSource] = useState<GroupOrderSource>("unknown");
   const [review, setReview] = useState<Record<string, unknown> | null>(null);
-  useEffect(() => { setSource(sourceFromSearch(window.location.search)); }, []);
+  const [video, setVideo] = useState<{ source: GroupOrderSource; id: string } | null>(null);
+  useEffect(() => {
+    const attribution = rememberGroupOrderAttribution();
+    setSource(attribution.source);
+    if (attribution.videoId) setVideo({ source: attribution.source, id: attribution.videoId });
+  }, []);
   const draft = useRef<Record<string, unknown>>({});
   const requestId = useRef<string>("");
   const submittedBody = useRef<string>("");
@@ -25,7 +30,7 @@ export function GroupOrderForm({ menu, locale, storeName, contact }: { menu: Men
     event.preventDefault(); setError("");
     if (!total) { setError(text("Choose at least one drink.", "请先选择饮品和杯数。")); return; }
     const data = new FormData(event.currentTarget);
-    const details = { locale, ...Object.fromEntries(data.entries()), items: menu.filter(m => quantities[m.id] > 0).map(m => ({ id: m.id, quantity: quantities[m.id] })) };
+    const details = { locale, ...Object.fromEntries(data.entries()), ...(video?.source === source && isShortVideoSource(source) ? { videoId: video.id } : {}), items: menu.filter(m => quantities[m.id] > 0).map(m => ({ id: m.id, quantity: quantities[m.id] })) };
     draft.current = details;
     setReview(details);
   }
@@ -43,8 +48,9 @@ export function GroupOrderForm({ menu, locale, storeName, contact }: { menu: Men
       setReceipt(result);
       if (response.status === 201 && !navigator.webdriver && navigator.doNotTrack !== "1" &&
         !(navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl) {
-        window.gtag?.("event", "group_order_submitted");
-        window.gtag?.("event", "generate_lead");
+        const attribution = { lead_source: details.source, video_id: details.videoId };
+        window.gtag?.("event", "group_order_submitted", attribution);
+        window.gtag?.("event", "generate_lead", attribution);
       }
     } catch (e) { setError(e instanceof Error ? e.message : text("Please try again.", "请稍后重试。")); }
     finally { setBusy(false); }

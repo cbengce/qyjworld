@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { GroupOrderAttribution } from "@/components/group-orders/attribution";
 import { notFound } from "next/navigation";
 import { BRAND, Locale } from "@/lib/constants";
 import { isLocale } from "@/lib/i18n/routing";
@@ -60,6 +62,7 @@ export default async function LocaleLayout({
   return (
     <>
       {storeSchema && <StructuredData data={storeSchema} />}
+      <Suspense fallback={null}><GroupOrderAttribution /></Suspense>
       <Header locale={locale} orderingUrl={store?.ordering_url} account={account} />
       <div lang={locale}>{children}</div>
       <Footer locale={locale} store={store} />
